@@ -6,10 +6,11 @@
     <title>Calculadora :D</title>
 </head>
 <body>
+    <div class="calculadora-container">
     <h2>Calculadora Básica</h2>
     <form>
         <label for="num1">Informe o 1º número:</label>
-        <input id="num1" type="number"> <br> <br>
+        <input id="num1" type="number"> <br> <br> 
         <label for="num2">Informe o 2º número:</label>
         <input id="num2" type="number"> <br> <br>
         <button type="button" onclick="calcular('somar')">Somar</button>
@@ -24,6 +25,11 @@
             //Pegar os valores do formulário
             let num1=parseFloat(document.getElementById('num1').value);
             let num2=parseFloat(document.getElementById('num2').value);
+            if(isNaN(num1)||isNaN(num2)){
+                resultado="Insira um número."
+            }else{
+
+            
             //Realiza os cálculos
             switch(operacao){
                 case 'somar':
@@ -42,7 +48,7 @@
                         resultado="Não é possível dividir um número por ZERO."
                     }
                     break;
-            }
+            }}
             document.getElementById('resultado').textContent=resultado
         }
     </script>
